@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+// buf:lint:ignore PACKAGE_DIRECTORY_MATCH
+package squat_contrib.messaging.grpcmhrn.v1;
+
+option go_package = ".;v1";
+
+service NotifierService {
+  rpc Notify(NotifyRequest) returns (NotifyResponse) {}
+}
+
+message NotifyRequest {
+  string message_id = 1;
+  string result_provider = 2;
+  MessageHandleResult result = 3;
+}
+
+message NotifyResponse {}
+
+message MessageHandleResult {
+  string err = 1;
+  map<string, string> extensions = 2;
+}
